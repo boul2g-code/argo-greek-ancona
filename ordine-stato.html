@@ -37,23 +37,27 @@ input{width:100%;background:#0e1722;color:#fff;border:1px solid #ffffff22;border
 const SB='https://xbzixjrdglpsssgnzrxl.supabase.co',KEY='sb_publishable_GdFwld1NP2ZEbpkbUYm2SA_THrug4uo';
 const sb=supabase.createClient(SB,KEY),$=id=>document.getElementById(id);
 const T={
-it:{label:'Italiano',title:'Stato del tuo ordine',intro:"Inserisci numero ordine e telefono usato nell'ordine.",n:'Numero ordine',p:'Telefono',go:'CERCA',back:'← Torna ad ARGO',not:'Ordine non trovato. Controlla numero e telefono.',err:'Impossibile controllare l’ordine adesso.',new:'RICEVUTO',accepted:'ACCETTATO',preparing:'IN PREPARAZIONE',ready:'PRONTO',completed:'COMPLETATO',cancelled:'ANNULLATO',pickup:'Ritiro',total:'Totale',requested:'Ora richiesta',items:'Articoli',updated:'Aggiornamento automatico ogni 15 secondi',stages:['Ricevuto','Accettato','Preparazione','Pronto','Completato']},
-en:{label:'English',title:'Track your order',intro:'Enter your order number and the phone used for the order.',n:'Order number',p:'Phone',go:'TRACK',back:'← Back to ARGO',not:'Order not found. Check the order number and phone.',err:'Unable to check the order right now.',new:'RECEIVED',accepted:'ACCEPTED',preparing:'PREPARING',ready:'READY',completed:'COMPLETED',cancelled:'CANCELLED',pickup:'Collection',total:'Total',requested:'Requested time',items:'Items',updated:'Automatically refreshes every 15 seconds',stages:['Received','Accepted','Preparing','Ready','Completed']},
-el:{label:'Ελληνικά',title:'Παρακολούθηση παραγγελίας',intro:'Βάλε τον αριθμό παραγγελίας και το τηλέφωνο που χρησιμοποίησες.',n:'Αριθμός παραγγελίας',p:'Τηλέφωνο',go:'ΑΝΑΖΗΤΗΣΗ',back:'← Πίσω στο ARGO',not:'Η παραγγελία δεν βρέθηκε. Έλεγξε αριθμό και τηλέφωνο.',err:'Δεν είναι δυνατός ο έλεγχος της παραγγελίας τώρα.',new:'ΠΑΡΑΛΗΦΘΗΚΕ',accepted:'ΕΓΚΡΙΘΗΚΕ',preparing:'ΕΤΟΙΜΑΖΕΤΑΙ',ready:'ΕΤΟΙΜΗ',completed:'ΟΛΟΚΛΗΡΩΘΗΚΕ',cancelled:'ΑΚΥΡΩΘΗΚΕ',pickup:'Παραλαβή',total:'Σύνολο',requested:'Ώρα παραλαβής',items:'Προϊόντα',updated:'Αυτόματη ενημέρωση κάθε 15 δευτερόλεπτα',stages:['Παραλήφθηκε','Εγκρίθηκε','Ετοιμάζεται','Έτοιμη','Ολοκληρώθηκε']},
-es:{label:'Español',title:'Estado de tu pedido',intro:'Introduce el número de pedido y el teléfono usado.',n:'Número de pedido',p:'Teléfono',go:'BUSCAR',back:'← Volver a ARGO',not:'Pedido no encontrado. Comprueba número y teléfono.',err:'No se puede consultar el pedido ahora.',new:'RECIBIDO',accepted:'ACEPTADO',preparing:'PREPARANDO',ready:'LISTO',completed:'COMPLETADO',cancelled:'CANCELADO',pickup:'Recogida',total:'Total',requested:'Hora solicitada',items:'Productos',updated:'Actualización automática cada 15 segundos',stages:['Recibido','Aceptado','Preparando','Listo','Completado']},
-de:{label:'Deutsch',title:'Bestellung verfolgen',intro:'Bestellnummer und verwendete Telefonnummer eingeben.',n:'Bestellnummer',p:'Telefon',go:'SUCHEN',back:'← Zurück zu ARGO',not:'Bestellung nicht gefunden. Nummer und Telefon prüfen.',err:'Bestellung kann gerade nicht geprüft werden.',new:'EINGEGANGEN',accepted:'ANGENOMMEN',preparing:'IN ZUBEREITUNG',ready:'BEREIT',completed:'ABGESCHLOSSEN',cancelled:'STORNIERT',pickup:'Abholung',total:'Gesamt',requested:'Gewünschte Zeit',items:'Artikel',updated:'Automatische Aktualisierung alle 15 Sekunden',stages:['Eingegangen','Angenommen','Zubereitung','Bereit','Abgeschlossen']},
-fr:{label:'Français',title:'Suivre votre commande',intro:'Saisissez le numéro de commande et le téléphone utilisé.',n:'Numéro de commande',p:'Téléphone',go:'SUIVRE',back:'← Retour à ARGO',not:'Commande introuvable. Vérifiez le numéro et le téléphone.',err:'Impossible de vérifier la commande maintenant.',new:'REÇUE',accepted:'ACCEPTÉE',preparing:'EN PRÉPARATION',ready:'PRÊTE',completed:'TERMINÉE',cancelled:'ANNULÉE',pickup:'Retrait',total:'Total',requested:'Heure demandée',items:'Articles',updated:'Actualisation automatique toutes les 15 secondes',stages:['Reçue','Acceptée','Préparation','Prête','Terminée']}
+it:{stale:'Ultimo stato noto. Aggiornamento non disponibile; riproviamo automaticamente.',label:'Italiano',title:'Stato del tuo ordine',intro:"Inserisci numero ordine e telefono usato nell'ordine.",n:'Numero ordine',p:'Telefono',go:'CERCA',back:'← Torna ad ARGO',not:'Ordine non trovato. Controlla numero e telefono.',err:'Impossibile controllare l’ordine adesso.',new:'RICEVUTO',accepted:'ACCETTATO',preparing:'IN PREPARAZIONE',ready:'PRONTO',completed:'COMPLETATO',cancelled:'ANNULLATO',pickup:'Ritiro',total:'Totale',requested:'Ora richiesta',items:'Articoli',updated:'Aggiornamento automatico ogni 15 secondi',stages:['Ricevuto','Accettato','Preparazione','Pronto','Completato']},
+en:{stale:'Last known status. Update unavailable; retrying automatically.',label:'English',title:'Track your order',intro:'Enter your order number and the phone used for the order.',n:'Order number',p:'Phone',go:'TRACK',back:'← Back to ARGO',not:'Order not found. Check the order number and phone.',err:'Unable to check the order right now.',new:'RECEIVED',accepted:'ACCEPTED',preparing:'PREPARING',ready:'READY',completed:'COMPLETED',cancelled:'CANCELLED',pickup:'Collection',total:'Total',requested:'Requested time',items:'Items',updated:'Automatically refreshes every 15 seconds',stages:['Received','Accepted','Preparing','Ready','Completed']},
+el:{stale:'Τελευταία γνωστή κατάσταση. Η ενημέρωση απέτυχε· θα γίνει νέα προσπάθεια.',label:'Ελληνικά',title:'Παρακολούθηση παραγγελίας',intro:'Βάλε τον αριθμό παραγγελίας και το τηλέφωνο που χρησιμοποίησες.',n:'Αριθμός παραγγελίας',p:'Τηλέφωνο',go:'ΑΝΑΖΗΤΗΣΗ',back:'← Πίσω στο ARGO',not:'Η παραγγελία δεν βρέθηκε. Έλεγξε αριθμό και τηλέφωνο.',err:'Δεν είναι δυνατός ο έλεγχος της παραγγελίας τώρα.',new:'ΠΑΡΑΛΗΦΘΗΚΕ',accepted:'ΕΓΚΡΙΘΗΚΕ',preparing:'ΕΤΟΙΜΑΖΕΤΑΙ',ready:'ΕΤΟΙΜΗ',completed:'ΟΛΟΚΛΗΡΩΘΗΚΕ',cancelled:'ΑΚΥΡΩΘΗΚΕ',pickup:'Παραλαβή',total:'Σύνολο',requested:'Ώρα παραλαβής',items:'Προϊόντα',updated:'Αυτόματη ενημέρωση κάθε 15 δευτερόλεπτα',stages:['Παραλήφθηκε','Εγκρίθηκε','Ετοιμάζεται','Έτοιμη','Ολοκληρώθηκε']},
+es:{stale:'Último estado conocido. Actualización no disponible; reintentando automáticamente.',label:'Español',title:'Estado de tu pedido',intro:'Introduce el número de pedido y el teléfono usado.',n:'Número de pedido',p:'Teléfono',go:'BUSCAR',back:'← Volver a ARGO',not:'Pedido no encontrado. Comprueba número y teléfono.',err:'No se puede consultar el pedido ahora.',new:'RECIBIDO',accepted:'ACEPTADO',preparing:'PREPARANDO',ready:'LISTO',completed:'COMPLETADO',cancelled:'CANCELADO',pickup:'Recogida',total:'Total',requested:'Hora solicitada',items:'Productos',updated:'Actualización automática cada 15 segundos',stages:['Recibido','Aceptado','Preparando','Listo','Completado']},
+de:{stale:'Letzter bekannter Status. Aktualisierung nicht verfügbar; neuer Versuch läuft automatisch.',label:'Deutsch',title:'Bestellung verfolgen',intro:'Bestellnummer und verwendete Telefonnummer eingeben.',n:'Bestellnummer',p:'Telefon',go:'SUCHEN',back:'← Zurück zu ARGO',not:'Bestellung nicht gefunden. Nummer und Telefon prüfen.',err:'Bestellung kann gerade nicht geprüft werden.',new:'EINGEGANGEN',accepted:'ANGENOMMEN',preparing:'IN ZUBEREITUNG',ready:'BEREIT',completed:'ABGESCHLOSSEN',cancelled:'STORNIERT',pickup:'Abholung',total:'Gesamt',requested:'Gewünschte Zeit',items:'Artikel',updated:'Automatische Aktualisierung alle 15 Sekunden',stages:['Eingegangen','Angenommen','Zubereitung','Bereit','Abgeschlossen']},
+fr:{stale:'Dernier statut connu. Mise à jour indisponible ; nouvel essai automatique.',label:'Français',title:'Suivre votre commande',intro:'Saisissez le numéro de commande et le téléphone utilisé.',n:'Numéro de commande',p:'Téléphone',go:'SUIVRE',back:'← Retour à ARGO',not:'Commande introuvable. Vérifiez le numéro et le téléphone.',err:'Impossible de vérifier la commande maintenant.',new:'REÇUE',accepted:'ACCEPTÉE',preparing:'EN PRÉPARATION',ready:'PRÊTE',completed:'TERMINÉE',cancelled:'ANNULÉE',pickup:'Retrait',total:'Total',requested:'Heure demandée',items:'Articles',updated:'Actualisation automatique toutes les 15 secondes',stages:['Reçue','Acceptée','Préparation','Prête','Terminée']}
 };
-let lang=localStorage.getItem('argo_direct_language')||'it',timer=null,last=null;
+// Storage only improves convenience. Manual tracking must work without it.
+function readStorage(area,key){try{return window[area].getItem(key)||''}catch{return ''}}
+function writeStorage(area,key,value){try{window[area].setItem(key,value)}catch{}}
+let lang=readStorage('localStorage','argo_direct_language')||'it',timer=null,autofillTimer=null,last=null,active=null;
 if(!T[lang])lang='it';
 $('lang').innerHTML=Object.entries(T).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('');$('lang').value=lang;
 function tx(k){return T[lang][k]??T.it[k]??k}
 function applyLang(){$('title').textContent=tx('title');$('intro').textContent=tx('intro');$('num').placeholder=tx('n');$('phone').placeholder=tx('p');$('go').textContent=tx('go');$('back').textContent=tx('back');if(last)render(last)}
-$('lang').onchange=()=>{lang=$('lang').value;localStorage.setItem('argo_direct_language',lang);applyLang()};
+$('lang').onchange=()=>{lang=$('lang').value;writeStorage('localStorage','argo_direct_language',lang);applyLang()};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function euro(n){return new Intl.NumberFormat(lang==='el'?'el-GR':lang==='en'?'en-GB':lang+'-'+({it:'IT',es:'ES',de:'DE',fr:'FR'}[lang]||'IT'),{style:'currency',currency:'EUR'}).format(Number(n||0))}
 function time(v){return v?new Intl.DateTimeFormat(lang,{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(new Date(v)):'—'}
 const orderStages=['new','accepted','preparing','ready','completed'];
+const isTerminal=status=>['completed','cancelled'].includes(status);
 function render(o){last=o;const idx=orderStages.indexOf(o.status),cancel=o.status==='cancelled';$('result').classList.remove('hidden');$('result').innerHTML=
 '<div class="orderhead"><div><div class="num">#'+esc(o.order_number)+'</div><div class="muted">'+tx('pickup')+'</div></div><div class="status '+esc(o.status)+'">'+esc(tx(o.status)||o.status)+'</div></div>'+
 '<div class="steps">'+orderStages.map((s,i)=>'<div class="step '+(cancel?'cancel':i<idx?'done':i===idx?'on':'')+'"><div class="dot"></div>'+esc(tx('stages')[i])+'</div>').join('')+'</div>'+
@@ -61,11 +65,69 @@ function render(o){last=o;const idx=orderStages.indexOf(o.status),cancel=o.statu
 '<div class="row"><span>'+esc(tx('requested'))+'</span><b>'+esc(time(o.requested_at))+'</b></div>'+
 '<div class="row"><span>'+esc(tx('total'))+'</span><b>'+esc(euro(o.total))+'</b></div>'+
 '<div class="items"><h2>'+esc(tx('items'))+'</h2>'+((o.items||[]).map(i=>'<div class="item"><span><b>'+Number(i.quantity||0)+'× '+esc(i.name)+'</b>'+(i.notes?'<div class="muted small">'+esc(i.notes)+'</div>':'')+'</span></div>').join('')||'—')+'</div>'+
-'<div class="refresh">'+esc(tx('updated'))+'</div>';
-if(['completed','cancelled'].includes(o.status)&&timer){clearInterval(timer);timer=null}}
-async function lookup(silent=false){const n=Number($('num').value),p=$('phone').value.trim();if(!Number.isFinite(n)||n<=0||!p){if(!silent)$('err').textContent=tx('not');return}$('go').disabled=true;if(!silent)$('err').textContent='';const {data,error}=await sb.rpc('argo_track_order',{p_order_number:n,p_phone:p});$('go').disabled=false;if(error){if(!silent)$('err').textContent=tx('err');return}const o=Array.isArray(data)?data[0]:data;if(!o){if(!silent){$('err').textContent=tx('not');$('result').classList.add('hidden')}return}sessionStorage.setItem('argo_track_phone_'+n,p);render(o);if(!timer&&!['completed','cancelled'].includes(o.status))timer=setInterval(()=>lookup(true),15000)}
+(active?.stale?'<div id="stale" class="refresh" role="status">'+esc(tx('stale'))+'</div>':isTerminal(o.status)?'':'<div class="refresh">'+esc(tx('updated'))+'</div>');}
+function stopTracking(){
+ if(autofillTimer!==null){clearTimeout(autofillTimer);autofillTimer=null;}
+ if(timer!==null)clearTimeout(timer);
+ const previous=active;
+ timer=null;active=null;last=null;
+ previous?.controller?.abort();
+ $('result').classList.add('hidden');$('result').replaceChildren();$('go').disabled=false;$('err').textContent='';
+}
+function schedule(query){
+ if(active!==query||!last||isTerminal(last.status)||timer!==null)return;
+ timer=setTimeout(()=>{timer=null;void lookup(true);},15000);
+}
+function reportLookupFailure(query){
+ if(active!==query)return;
+ if(last){query.stale=true;render(last);}
+ else $('err').textContent=tx('err');
+}
+async function lookup(silent=false){
+ let query=active;
+ if(!silent){
+  const n=Number($('num').value),p=$('phone').value.trim();
+  if(query?.pending&&!query.poll&&query.n===n&&query.p===p)return;
+  stopTracking();
+  if(!Number.isSafeInteger(n)||n<=0||!p){$('err').textContent=tx('not');return;}
+  query={n,p,pending:false,poll:false};active=query;
+ }
+ if(!query||query.pending)return;
+ query.pending=true;query.poll=silent;
+ if(!silent)$('go').disabled=true;
+ const controller=new AbortController();
+ query.controller=controller;
+ let deadline;
+ const cancelled=new Promise((_,reject)=>{
+  controller.signal.addEventListener('abort',()=>reject(new Error('TRACKING_CANCELLED')),{once:true});
+  deadline=setTimeout(()=>controller.abort(),8000);
+ });
+ try{
+  const request=sb.rpc('argo_track_order',{p_order_number:query.n,p_phone:query.p}).abortSignal(controller.signal);
+  const {data,error}=await Promise.race([request,cancelled]);
+  if(active!==query)return;
+  if(error){reportLookupFailure(query);return;}
+  if(Array.isArray(data)&&data.length===0){stopTracking();$('err').textContent=tx('not');return;}
+  const o=Array.isArray(data)&&data.length===1?data[0]:null;
+  if(!o||typeof o!=='object'||Number(o.order_number)!==query.n||
+     !(orderStages.includes(o.status)||o.status==='cancelled')||
+     (o.requested_at!=null&&o.requested_at!==''&&(typeof o.requested_at!=='string'||!Number.isFinite(Date.parse(o.requested_at))))||
+     !Array.isArray(o.items)||o.items.some(i=>!i||typeof i!=='object'||Array.isArray(i))){
+   reportLookupFailure(query);return;
+  }
+  writeStorage('sessionStorage','argo_track_phone_'+query.n,query.p);
+  query.stale=false;$('err').textContent='';render(o);
+ }catch{
+  reportLookupFailure(query);
+ }finally{
+  clearTimeout(deadline);
+  query.controller=null;query.pending=false;
+  if(active===query){$('go').disabled=false;schedule(query);}
+ }
+}
+$('num').addEventListener('input',stopTracking);$('phone').addEventListener('input',stopTracking);
 $('go').onclick=()=>lookup(false);$('phone').addEventListener('keydown',e=>{if(e.key==='Enter')lookup(false)});$('num').addEventListener('keydown',e=>{if(e.key==='Enter')lookup(false)});
-const qp=new URLSearchParams(location.search),qn=qp.get('n');if(qn){$('num').value=qn;const sp=sessionStorage.getItem('argo_track_phone_'+qn)||'';if(sp){$('phone').value=sp;setTimeout(()=>lookup(false),50)}}
+const qp=new URLSearchParams(location.search),qn=qp.get('n');if(qn){$('num').value=qn;const sp=readStorage('sessionStorage','argo_track_phone_'+qn);if(sp){$('phone').value=sp;autofillTimer=setTimeout(()=>{autofillTimer=null;void lookup(false);},50)}}
 applyLang();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
